@@ -13,4 +13,14 @@ router.post("", async(req, res) => {
     }
 })
 
+router.get("", async(req, res) =>{
+    try {
+        const tracks = await Track.find()
+        return res.json(tracks)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: 'A server error occurred'})
+    }
+})
+
 export default router
