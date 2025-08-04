@@ -51,4 +51,12 @@ router.put("/:trackId", async(req, res) => {
     }
 })
 
+router.delete("/:trackId", async(req, res) =>{
+    const {trackId} = req.params
+    const track = await Track.findById(trackId)
+    if(!track) return res.status(404).json({message: 'track not found'})
+
+    await Track.findByIdAndDelete(trackId)
+    return res.sendStatus(204)
+})
 export default router
