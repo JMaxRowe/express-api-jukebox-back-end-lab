@@ -23,4 +23,16 @@ router.get("", async(req, res) =>{
     }
 })
 
+router.get("/:trackId", async(req, res) => {
+    try {
+        const {trackId} = req.params
+        const track = await Track.findById(trackId)
+        if (!track) return res.status(404).json({ message: 'Track not found' })
+        return res.json(track)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({ message: 'A server error occurred'})
+    }
+})
+
 export default router
